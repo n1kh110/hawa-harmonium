@@ -4,60 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hawa Harmonium</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;800&family=Yatra+One&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/light/style.css" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#0d0628;--pink:#ff2e88;--gold:#ffc53d;--aqua:#27f0d0;--milk:#fdf6ff;--glass:rgba(40,20,90,.55)}
+:root{color-scheme:dark;--bg:#0c0c0c;--line:#2c2c2c;--mute:#8c8c8c;--fg:#f2f2f2}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3b1173,var(--ink) 70%);color:var(--milk);font:15px Outfit,sans-serif}
-video,canvas{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1);pointer-events:none}
-video{opacity:.35;filter:grayscale(1) contrast(1.2);mix-blend-mode:luminosity}
-header{position:fixed;top:16px;left:20px;z-index:1}
-h1,h2{font-family:Unbounded,sans-serif;font-weight:800;margin:0;background:linear-gradient(90deg,var(--gold),var(--pink),var(--aqua));-webkit-background-clip:text;background-clip:text;color:transparent}
-h1{font-size:1.2rem}h2{font-size:clamp(2rem,7vw,4.5rem);line-height:1.15}
-i{font-size:1.25em;vertical-align:-.15em}
-#now{position:fixed;inset:0;display:grid;place-items:center;font:clamp(5rem,18vw,11rem) 'Yatra One',serif;text-shadow:0 0 20px var(--pink),0 0 70px var(--pink);opacity:0;transform:scale(.7);transition:.45s;pointer-events:none}
-#now.on{opacity:1;transform:none;transition:.08s}
-footer{position:fixed;bottom:14px;left:50%;translate:-50%;width:min(94vw,780px);padding:12px;border-radius:28px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid #ffffff2b;box-shadow:0 0 40px #ff2e8840;z-index:1;max-height:60vh;overflow:auto}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-select,button,textarea{font:inherit;color:var(--milk);background:#ffffff14;border:1px solid #ffffff22;border-radius:99px;padding:7px 14px}
-option{background:var(--ink)}
-button{cursor:pointer;font-weight:600}
-button[aria-pressed=true]{background:linear-gradient(120deg,var(--pink),#8b3dff);box-shadow:0 0 18px var(--pink)}
-button:focus-visible,select:focus-visible{outline:2px solid var(--aqua)}
-textarea{width:100%;border-radius:16px;margin:8px 0}
-details{margin-top:8px;text-align:center}summary{cursor:pointer}
-#intro{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:20px;background:#0d0628d9;z-index:2}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:14px Manrope,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh}
+header{display:flex;justify-content:space-between;align-items:center;padding:0 20px;height:64px;flex:none;border-bottom:1px solid var(--line)}
+h1{font-size:.95rem;font-weight:700;margin:0}
+#now{font:2.4rem 'Tiro Devanagari Hindi',serif;opacity:.15;min-width:3ch;text-align:right}
+#now.on{opacity:1}
+#stage{position:relative;flex:1;min-height:0}
+video,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
+video{filter:grayscale(1) brightness(.8)}
+footer{flex:none;border-top:1px solid var(--line);padding:10px 16px;max-height:50%;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center}
+select,button,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 11px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+i{font-size:1.25em;vertical-align:-.18em}
+details{text-align:center;margin-top:8px;color:var(--mute)}summary{cursor:pointer}
+textarea{display:block;width:100%;max-width:640px;margin:8px auto}
+#intro{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;background:var(--bg);z-index:2}
 #intro[hidden]{display:none}
-#intro>i{font-size:5rem;color:var(--gold)}
-#start{font:800 1rem Unbounded,sans-serif;padding:18px 32px;border:0;color:var(--ink);background:linear-gradient(90deg,var(--gold),var(--aqua));box-shadow:0 0 40px var(--aqua)}
+#intro>i{font-size:3rem}
+h2{font-weight:300;font-size:clamp(2rem,6vw,3.5rem);margin:0}
+#intro div{color:var(--mute)}
+#start{font-weight:700;padding:12px 26px;background:var(--fg);color:var(--bg)}
 </style>
 </head>
 <body>
-<canvas id="viz" aria-hidden="true"></canvas>
-<video id="video" playsinline muted></video><canvas id="canvas" width="640" height="480"></canvas>
-<header><h1>Hawa Harmonium</h1></header>
-<div id="intro"><i class="ph-fill ph-hand-waving"></i><h2>Play the air</h2>
+
+<header><h1>Hawa Harmonium</h1><div id="now" aria-live="polite">सा</div></header>
+<div id="intro"><i class="ph-light ph-hand-waving"></i><h2>Play the air</h2>
 <div>Open your hands, bend a finger to sing, raise your hands for more air.</div>
-<button id="start"><i class="ph-fill ph-play"></i> Start playing</button>
+<button id="start"><i class="ph-light ph-play"></i> Start playing</button>
 <div id="status" role="status">Uses your camera and speakers.</div></div>
-<div id="now" aria-live="polite"></div>
+<div id="stage"><video id="video" playsinline muted></video><canvas id="canvas" width="640" height="480"></canvas></div>
 <footer>
 <div class="row" id="voices">
-<button data-v="Harmonium" aria-pressed="true"><i class="ph-fill ph-piano-keys"></i> Harmonium</button>
-<button data-v="Organ" aria-pressed="false"><i class="ph-fill ph-church"></i> Organ</button>
-<button data-v="Flute" aria-pressed="false"><i class="ph-fill ph-wind"></i> Flute</button>
-<button data-v="Synth" aria-pressed="false"><i class="ph-fill ph-waveform"></i> Synth</button>
+<button data-v="Harmonium" aria-pressed="true"><i class="ph-light ph-piano-keys"></i> Harmonium</button>
+<button data-v="Organ" aria-pressed="false"><i class="ph-light ph-church"></i> Organ</button>
+<button data-v="Flute" aria-pressed="false"><i class="ph-light ph-wind"></i> Flute</button>
+<button data-v="Synth" aria-pressed="false"><i class="ph-light ph-waveform"></i> Synth</button>
 </div>
 <select id="voice" hidden><option>Harmonium</option><option>Organ</option><option>Flute</option><option>Synth</option></select>
 <div class="row" style="margin-top:8px">
-<label><i class="ph-fill ph-music-note"></i> Sa <select id="root"></select></label>
-<label><i class="ph-fill ph-music-notes"></i> <select id="scale" aria-label="Scale"></select></label>
-<label><i class="ph-fill ph-hand-pointing"></i> <select id="mode" aria-label="Mode"><option value="free">Free play</option><option value="song">Song</option></select></label>
+<label><i class="ph-light ph-music-note"></i> Sa <select id="root"></select></label>
+<label><i class="ph-light ph-music-notes"></i> <select id="scale" aria-label="Scale"></select></label>
+<label><i class="ph-light ph-hand-pointing"></i> <select id="mode" aria-label="Mode"><option value="free">Free play</option><option value="song">Song</option></select></label>
 </div>
-<details><summary><i class="ph-fill ph-playlist"></i> Song notes <span id="next"></span></summary>
+<details><summary><i class="ph-light ph-playlist"></i> Song notes <span id="next"></span></summary>
 <textarea id="song" rows="2" aria-label="Song notes: scale numbers, sargam or western">1 1 5 5 6 6 5 4 4 3 3 2 2 1</textarea>
-<button id="restart"><i class="ph-fill ph-arrow-counter-clockwise"></i> Restart song</button></details>
+<button id="restart"><i class="ph-light ph-arrow-counter-clockwise"></i> Restart song</button></details>
 </footer>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -154,10 +155,9 @@ function track(res){
       const ratio=dist(w[tip],w[0])/dist(w[tip-2],w[0]);
       if(ratio>1.2){armed[i]=true;set(i,false)}
       else if(ratio<1.05&&armed[i])set(i,true);
-      const x=lm[tip].x*640,y=lm[tip].y*480,col=i%2?'#ff4f79':'#ffb627';
+      const x=lm[tip].x*640,y=lm[tip].y*480,col='#fff';
       c.shadowColor=col;c.shadowBlur=down[i]?30:10;c.fillStyle=col;
       c.beginPath();c.arc(x,y,down[i]?14:6,0,7);c.fill();c.shadowBlur=0;
-      if(down[i])sparks.push({x,y,col,life:1,dx:Math.random()*3-1.5});
     });
   });
   for(let i=0;i<8;i++)if(!seen.has(i)&&armed[i]){armed[i]=false;set(i,false)}
@@ -189,25 +189,6 @@ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));
 });
 
-// ring of light that follows the live waveform
-const viz=$('viz'),g=viz.getContext('2d'),wave=new Uint8Array(512);
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-(function draw(time){
-  const W=viz.width=innerWidth,H=viz.height=innerHeight,R=Math.min(W,H)*.25;
-  if(analyser)analyser.getByteTimeDomainData(wave);else wave.fill(128);
-  const spin=still?0:time/6000;
-  g.globalCompositeOperation='lighter';g.lineWidth=2;
-  ['#ff2e88','#ffc53d','#27f0d0'].forEach((col,k)=>{
-    g.strokeStyle=g.shadowColor=col;g.shadowBlur=18;g.beginPath();
-    for(let n=0;n<=256;n++){
-      const a=n/256*Math.PI*2+spin*(k-1),v=(wave[(n%256)+k*60]-128)/128;
-      const r=R*(1+k*.14+.04*Math.sin(n/256*Math.PI*16+k))+v*R*1.4;
-      g.lineTo(W/2+r*Math.cos(a),H/2+r*Math.sin(a));
-    }
-    g.stroke();
-  });
-  requestAnimationFrame(draw);
-})(0);
 </script>
 </body>
 </html>
